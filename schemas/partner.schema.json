@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Partner",
+  "type": "object",
+  "properties": {
+    "partnerId": {
+      "type": "integer",
+      "description": "10-digit unique identifier for the partner.",
+      "minimum": 1000000000,
+      "maximum": 9999999999
+    },
+    "legalName": {
+      "type": "string",
+      "description": "Legal name of a German car dealer. Contain a German city name."
+    },
+    "streetName": {
+      "type": "string",
+      "description": "Street name from a real address in Germany."
+    },
+    "streetBuildingIdentification": {
+      "type": "string",
+      "description": "Building number from a real address in Germany."
+    },
+    "zipCode": {
+      "type": "string",
+      "description": "German postal code."
+    },
+    "city": {
+      "type": "string",
+      "description": "City extracted from the legalName."
+    },
+    "roles": {
+      "type": "array",
+      "description": "List of roles assigned to the partner.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "BU",
+          "WHS_PARTNER",
+          "COOPERATION",
+          "AUCTION_HOUSE",
+          "SUBMITTER"
+        ]
+      }
+    },
+    "borrowerUnitId": {
+      "type": "integer",
+      "description": "10-digit partnerId of a BU role partner. Present only if this partner is linked to a borrower unit.",
+      "optional": true
+    }
+  },
+  "required": [
+    "partnerId",
+    "legalName",
+    "streetName",
+    "streetBuildingIdentification",
+    "zipCode",
+    "city",
+    "roles"
+  ]
+}

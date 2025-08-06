@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Partner header",
+  "type": "object",
+  "properties": {
+    "partnerId": {
+      "type": "integer",
+      "description": "10-digit unique identifier for the partner.",
+      "minimum": 1000000000,
+      "maximum": 9999999999
+    },
+    "name": {
+      "type": "string",
+      "description": "Legal name of a German car dealer. Contain a German city name."
+    },
+    "insolvency": {
+      "type": "object",
+      "description": "Empty object representing insolvency state."
+    },
+    "paymentDisruption": {
+      "type": "object",
+      "description": "Empty object representing payment disruption state."
+    },
+    "rating": {
+      "type": "object",
+      "description": "Empty object representing partner rating."
+    },
+    "contacts": {
+      "type": "array",
+      "description": "Empty array of partner contacts.",
+      "items": {}
+    },
+    "roles": {
+      "type": "array",
+      "description": "List of roles assigned to the partner",
+      "items": {
+        "type": "string",
+        "enum": [
+          "BU",
+          "WHS_PARTNER",
+          "COOPERATION",
+          "AUCTION_HOUSE",
+          "SUBMITTER"
+        ]
+      }
+    },
+    "borrowerUnitId": {
+      "type": "integer",
+      "description": "10-digit partnerId of a BU role partner. Present only if this partner is linked to a borrower unit.",
+      "optional": true
+    }
+  },
+  "required": [
+    "partnerId",
+    "name",
+    "insolvency",
+    "paymentDisruption",
+    "rating",
+    "contacts",
+    "roles"
+  ]
+}

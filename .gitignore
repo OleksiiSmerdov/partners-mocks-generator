@@ -1,0 +1,4 @@
+.venv/
+.idea/
+dist/
+partner-management.migration.csv
